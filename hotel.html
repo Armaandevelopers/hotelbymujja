@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Haven Hotel Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --background-color: #ecf0f1;
+            --text-color: #2c3e50;
+            --border-color: #bdc3c7;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--card-shadow);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--warning-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--warning-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin: 0.5rem 0;
+        }
+
+        .card-description {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #229954;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-danger {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .table th,
+        .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-confirmed {
+            background-color: #d5edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-occupied {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-maintenance {
+            background-color: #ffeaa7;
+            color: #856404;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+        }
+
+        /* Room Gallery */
+        .room-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .room-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #3498db, #2c3e50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .room-info {
+            padding: 1.5rem;
+        }
+
+        .room-type {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .room-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+
+        .room-features {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .room-features li {
+            padding: 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .room-features i {
+            color: var(--secondary-color);
+        }
+
+        /* Login Form */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .login-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        /* Statistics Charts */
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .chart-label {
+            width: 120px;
+            font-weight: 500;
+        }
+
+        .chart-progress {
+            flex: 1;
+            height: 20px;
+            background: var(--border-color);
+            border-radius: 10px;
+            margin: 0 1rem;
+            overflow: hidden;
+        }
+
+        .chart-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--success-color));
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+        }
+
+        .chart-value {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: white;
+            border-left: 4px solid var(--success-color);
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            box-shadow: var(--card-shadow);
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: var(--transition);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            border-left-color: var(--accent-color);
+        }
+
+        .notification.warning {
+            border-left-color: var(--warning-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                width: calc(100% - 2rem);
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--background-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Print Styles */
+        @media print {
+            .header,
+            .nav-menu,
+            .btn {
+                display: none !important;
+            }
+
+            .main-content {
+                margin-top: 0;
+            }
+
+            .dashboard-card,
+            .form-container,
+            .table-container {
+                box-shadow: none;
+                border: 1px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-card">
+            <div class="login-title">
+                <i class="fas fa-hotel"></i>
+                Luxury Haven Hotel
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Username" id="username" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-input" placeholder="Password" id="password" required>
+                </div>
+                <div class="form-group">
+                    <select class="form-select" id="user-role" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Administrator</option>
+                        <option value="manager">Manager</option>
+                        <option value="receptionist">Receptionist</option>
+                        <option value="guest">Guest</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hotel"></i>
+                    Luxury Haven Hotel
+                </div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li class="nav-item active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </li>
+                        <li class="nav-item" data-section="bookings">
+                            <i class="fas fa-calendar-check"></i> Bookings
+                        </li>
+                        <li class="nav-item" data-section="rooms">
+                            <i class="fas fa-bed"></i> Rooms
+                        </li>
+                        <li class="nav-item" data-section="guests">
+                            <i class="fas fa-users"></i> Guests
+                        </li>
+                        <li class="nav-item" data-section="reports">
+                            <i class="fas fa-chart-bar"></i> Reports
+                        </li>
+                        <li class="nav-item" data-section="settings">
+                            <i class="fas fa-cog"></i> Settings
+                        </li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">A</div>
+                    <div>
+                        <div style="font-weight: bold;" id="user-name">Admin User</div>
+                        <div style="font-size: 0.8rem; opacity: 0.8;" id="user-role-display">Administrator</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="section active">
+                    <h1 style="margin-bottom: 2rem; color: var(--primary-color);">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard Overview
+                    </h1>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Total Rooms</div>
+                                <i class="fas fa-bed card-icon"></i>
+                            </div>
+                            <div class="card-value" id="total-rooms">150</div>
+                            <div class="card-description">Available rooms in the hotel</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Current Bookings</div>
+                                <i class="fas fa-calendar-check card-icon"></i>
+                            </div>
+                            <div class="card-value" id="current-bookings">87</div>
+                            <div class="card-description">Active reservations today</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Occupancy Rate</div>
+                                <i class="fas fa-chart-line card-icon"></i>
+                            </div>
+                            <div class="card-value" id="occupancy-rate">78%</div>
+                            <div class="card-description">Current hotel occupancy</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Monthly Revenue</div>
+                                <i class="fas fa-dollar-sign card-icon"></i>
+                            </div>
+                            <div class="card-value" id="monthly-revenue">$234,567</div>
+                            <div class="card-description">Revenue for current month</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="form-container">
+                        <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">Quick Actions</h2>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <button class="btn btn-primary" onclick="showModal('new-booking-modal')">
+                                <i class="fas fa-plus"></i> New Booking
+                            </button>
+                            <button class="btn btn-success" onclick="showModal('check-in-modal')">
+                                <i class="fas fa-key"></i> Check In
+                            </button>
+                            <button class="btn btn-warning" onclick="showModal('check-out-modal')">
+                                <i class="fas fa-door-open"></i> Check Out
+                            </button>
+                            <button class="btn btn-secondary" onclick="generateReport()">
+                                <i class="fas fa-file-pdf"></i> Generate Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Bookings -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3><i class="fas fa-clock"></i> Recent Bookings</h3>
+                            <button class="btn btn-primary" onclick="showSection('bookings')">View All</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Guest Name</th>
+                                    <th>Room</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-bookings">
+                                <tr>
+                                    <td>John Smith</td>
+                                    <td>Suite 101</td>
+                                    <td>2025-08-16</td>
+                                    <td>2025-08-20</td>
+                                    <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                    <td>$1,200</td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Johnson</td>
+                                    <td>Deluxe 205</td>
+                                    <td>2025-08-17</td>
+                                    <td>2025-08-19</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>$800</td>
+                                </tr>
+                                <tr>
+                                    <td>Mike Davis</td>
+                                    <td>Standard 305</td>
+                                    <td>2025-08-15</td>
+                                    <td>2025-08-18</td>
+                                    <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                    <td>$450</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Occupancy Chart -->
+                    <div class="chart-container">
+                        <div class="chart-title">Room Occupancy by Type</div>
+                        <div class="chart-bar">
+                            <div class="chart-label">Suites</div>
+                            <div class="chart-progress">
+                                <div class="chart-fill" style="width: 85%"></div>
+                            </div>
+                            <div class="chart-value">85%</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-label">Deluxe</div>
+                            <div class="chart-progress">
+                                <div class="chart-fill" style="width: 72%"></div>
+                            </div>
+                            <div class="chart-value">72%</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-label">Standard</div>
+                            <div class="chart-progress">
+                                <div class="chart-fill" style="width: 68%"></div>
+                            </div>
+                            <div class="chart-value">68%</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-label">Economy</div>
+                            <div class="chart-progress">
+                                <div class="chart-fill" style="width: 45%"></div>
+                            </div>
+                            <div class="chart-value">45%</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bookings Section -->
+                <section id="bookings" class="section">
+                    <h1 style="margin-bottom: 2rem; color: var(--primary-color);">
+                        <i class="fas fa-calendar-check"></i> Booking Management
+                    </h1>
+
+                    <!-- Booking Filters -->
+                    <div class="form-container">
+                        <h3 style="margin-bottom: 1rem;">Filter Bookings</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Date Range</label>
+                                <input type="date" class="form-input" id="filter-date-from">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">To</label>
+                                <input type="date" class="form-input" id="filter-date-to">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" id="filter-status">
+                                    <option value="">All Status</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Room Type</label>
+                                <select class="form-select" id="filter-room-type">
+                                    <option value="">All Room Types</option>
+                                    <option value="suite">Suite</option>
+                                    <option value="deluxe">Deluxe</option>
+                                    <option value="standard">Standard</option>
+                                    <option value="economy">Economy</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" onclick="filterBookings()">
+                                <i class="fas fa-search"></i> Apply Filters
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearFilters()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                            <button class="btn btn-success" onclick="showModal('new-booking-modal')">
+                                <i class="fas fa-plus"></i> New Booking
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bookings Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3><i class="fas fa-list"></i> All Bookings</h3>
+                            <div>
+                                <button class="btn btn-primary" onclick="exportBookings()">
+                                    <i class="fas fa-download"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest Name</th>
+                                    <th>Contact</th>
+                                    <th>Room</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Guests</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookings-table">
+                                <tr>
+                                    <td>#BK001</td>
+                                    <td>John Smith</td>
+                                    <td>+1-555-0123</td>
+                                    <td>Suite 101</td>
+                                    <td>2025-08-16</td>
+                                    <td>2025-08-20</td>
+                                    <td>2 Adults</td>
+                                    <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                    <td>$1,200</td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="editBooking('#BK001')" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger" onclick="cancelBooking('#BK001')" title="Cancel">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#BK002</td>
+                                    <td>Sarah Johnson</td>
+                                    <td>+1-555-0234</td>
+                                    <td>Deluxe 205</td>
+                                    <td>2025-08-17</td>
+                                    <td>2025-08-19</td>
+                                    <td>1 Adult</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>$800</td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="editBooking('#BK002')" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-success" onclick="confirmBooking('#BK002')" title="Confirm">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#BK003</td>
+                                    <td>Mike Davis</td>
+                                    <td>+1-555-0345</td>
+                                    <td>Standard 305</td>
+                                    <td>2025-08-15</td>
+                                    <td>2025-08-18</td>
+                                    <td>2 Adults, 1 Child</td>
+                                    <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                    <td>$450</td>
+                                    <td>
+                                        <button class="btn btn-warning" onclick="checkIn('#BK003')" title="Check In">
+                                            <i class="fas fa-key"></i>
+                                        </button>
+                                        <button class="btn btn-primary" onclick="editBooking('#BK003')" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#BK004</td>
+                                    <td>Emily Wilson</td>
+                                    <td>+1-555-0456</td>
+                                    <td>Suite 401</td>
+                                    <td>2025-08-18</td>
+                                    <td>2025-08-22</td>
+                                    <td>2 Adults</td>
+                                    <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                    <td>$1,600</td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="editBooking('#BK004')" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger" onclick="cancelBooking('#BK004')" title="Cancel">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#BK005</td>
+                                    <td>David Brown</td>
+                                    <td>+1-555-0567</td>
+                                    <td>Economy 505</td>
+                                    <td>2025-08-19</td>
+                                    <td>2025-08-21</td>
+                                    <td>1 Adult</td>
+                                    <td><span class="status-badge status-cancelled">Cancelled</span></td>
+                                    <td>$180</td>
+                                    <td>
+                                        <button class="btn btn-secondary" onclick="viewBooking('#BK005')" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Rooms Section -->
+                <section id="rooms" class="section">
+                    <h1 style="margin-bottom: 2rem; color: var(--primary-color);">
+                        <i class="fas fa-bed"></i> Room Management
+                    </h1>
+
+                    <!-- Room Type Overview -->
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Suite Rooms</div>
+                                <i class="fas fa-crown card-icon"></i>
+                            </div>
+                            <div class="card-value">20</div>
+                            <div class="card-description">Luxury suite rooms</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Deluxe Rooms</div>
+                                <i class="fas fa-star card-icon"></i>
+                            </div>
+                            <div class="card-value">40</div>
+                            <div class="card-description">Premium deluxe rooms</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Standard Rooms</div>
+                                <i class="fas fa-bed card-icon"></i>
+                            </div>
+                            <div class="card-value">60</div>
+                            <div class="card-description">Standard comfort rooms</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Economy Rooms</div>
+                                <i class="fas fa-dollar-sign card-icon"></i>
+                            </div>
+                            <div class="card-value">30</div>
+                            <div class="card-description">Budget-friendly rooms</div>
+                        </div>
+                    </div>
+
+                    <!-- Room Gallery -->
+                    <div class="room-gallery">
+                        <div class="room-card">
+                            <div class="room-image">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="room-info">
+                                <div class="room-type">Presidential Suite</div>
+                                <div class="room-price">$500/night</div>
+                                <ul class="room-features">
+                                    <li><i class="fas fa-wifi"></i> Free WiFi</li>
+                                    <li><i class="fas fa-tv"></i> Smart TV</li>
+                                    <li><i class="fas fa-utensils"></i> Mini Bar</li>
+                                    <li><i class="fas fa-bath"></i> Jacuzzi</li>
+                                    <li><i class="fas fa-concierge-bell"></i> Room Service</li>
+                                </ul>
+                                <button class="btn btn-primary" onclick="manageRoom('suite-101')">
+                                    <i class="fas fa-cog"></i> Manage
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="room-card">
+                            <div class="room-image">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="room-info">
+                                <div class="room-type">Deluxe Room</div>
+                                <div class="room-price">$250/night</div>
+                                <ul class="room-features">
+                                    <li><i class="fas fa-wifi"></i> Free WiFi</li>
+                                    <li><i class="fas fa-tv"></i> Cable TV</li>
+                                    <li><i class="fas fa-coffee"></i> Coffee Maker</li>
+                                    <li><i class="fas fa-shower"></i> Premium Bathroom</li>
+                                    <li><i class="fas fa-air-freshener"></i> Air Conditioning</li>
+                                </ul>
+                                <button class="btn btn-primary" onclick="manageRoom('deluxe-205')">
+                                    <i class="fas fa-cog"></i> Manage
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="room-card">
+                            <div class="room-image">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="room-info">
+                                <div class="room-type">Standard Room</div>
+                                <div class="room-price">$150/night</div>
+                                <ul class="room-features">
+                                    <li><i class="fas fa-wifi"></i> Free WiFi</li>
+                                    <li><i class="fas fa-tv"></i> TV</li>
+                                    <li><i class="fas fa-phone"></i> Telephone</li>
+                                    <li><i class="fas fa-shower"></i> Private Bathroom</li>
+                                    <li><i class="fas fa-snowflake"></i> Climate Control</li>
+                                </ul>
+                                <button class="btn btn-primary" onclick="manageRoom('standard-305')">
+                                    <i class="fas fa-cog"></i> Manage
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="room-card">
+                            <div class="room-image">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="room-info">
+                                <div class="room-type">Economy Room</div>
+                                <div class="room-price">$80/night</div>
+                                <ul class="room-features">
+                                    <li><i class="fas fa-wifi"></i> WiFi Available</li>
+                                    <li><i class="fas fa-tv"></i> Basic TV</li>
+                                    <li><i class="fas fa-bed"></i> Comfortable Bed</li>
+                                    <li><i class="fas fa-shower"></i> Shared Bathroom</li>
+                                    <li><i class="fas fa-fan"></i> Fan/AC</li>
+                                </ul>
+                                <button class="btn btn-primary" onclick="manageRoom('economy-405')">
+                                    <i class="fas fa-cog"></i> Manage
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Status Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3><i class="fas fa-list"></i> Room Status</h3>
+                            <div>
+                                <button class="btn btn-success" onclick="showModal('add-room-modal')">
+                                    <i class="fas fa-plus"></i> Add Room
+                                </button>
+                                <button class="btn btn-warning" onclick="bulkMaintenance()">
+                                    <i class="fas fa-tools"></i> Bulk Maintenance
+                                </button>
+                            </div>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Room Number</th>
+                                    <th>Type</th>
+                                    <th>Floor</th>
+                                    <th>Status</th>
+                                    <th>Current Guest</th>
+                                    <th>Check-out</th>
+                                    <th>Rate</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>101</td>
+                                    <td>Suite</td>
+                                    <td>1st Floor</td>
+                                    <td><span class="status-badge status-occupied">Occupied</span></td>
+                                    <td>John Smith</td>
+                                    <td>2025-08-20</td>
+                                    <td>$500</td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="viewRoom('101')" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-warning" onclick="serviceRoom('101')" title="Service">
+                                            <i class="fas fa-broom"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>102</td>
+                                    <td>Suite</td>
+                                    <td>1st Floor</td>
+                                    <td><span class="status-badge status-available">Available</span></td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>$500</td>
+                                    <td>
+                                        <button class="btn btn-success" onclick="bookRoom('102')" title="Book">
+                                            <i class="fas fa-calendar-plus"></i>
+                                        </button>
+                                        <button class="btn btn-primary" onclick="viewRoom('102')" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>205</td>
+                                    <td>Deluxe</td>
+                                    <td>2nd Floor</td>
+                                    <td><span class="status-badge status-maintenance">Maintenance</span></td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>$250</td>
+                                    <td>
+                                        <button class="btn btn-warning" onclick="completeMaintenance('205')" title="Complete">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="btn btn-primary" onclick="viewRoom('205')" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>305</td>
+                                    <td>Standard</td>
+                                    <td>3rd Floor</td>
+                                    <td><span class="status-badge status-occupied">Occupied</span></td>
+                                    <td>Mike Davis</td>
+                                    <td>2025-08-18</td>
+                                    <td>$150</td>
+                                    <td>
+                                        <button class="btn btn-danger" onclick="checkOut('305')" title="Check Out">
+                                            <i class="fas fa-door-open"></i>
+                                        </button>
+                                        <button class="btn btn-primary" onclick="viewRoom('305')" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Guests Section -->
+                <section id="guests" class="section">
+                    <h1 style="margin-bottom: 2rem; color: var(--primary-color);">
+                        <i class="fas fa-users"></i> Guest Management
+                    </h1>
+
+                    <!-- Guest Search -->
+                    <div class="form-container">
+                        <h3 style="margin-bottom: 1rem;">Search Guests</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Name or Email</label>
+                                <input type="text" class="form-input" placeholder="Enter guest name or email" id="guest-search">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" class="form-input" placeholder="Enter phone number" id="guest-phone-search">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" id="guest-status-filter">
+                                    <option value="">All Status</option>
+                                    <option value="current">Current Guest</option>
+                                    <option value="checkout">Checked Out</option>
+                                    <option value="vip">VIP</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="display: flex; align-items: end;">
+                                <button class="btn btn-primary" onclick="searchGuests()">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guests Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3><i class="fas fa-address-book"></i> Guest Directory</h3>
+                            <div>
+                                <button class="btn btn-success" onclick="showModal('add-guest-modal')">
+                                    <i class="fas fa-user-plus"></i> Add Guest
+                                </button>
+                                <button class="btn btn-primary" onclick="exportGuests()">
+                                    <i class="fas fa-download"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Room</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Status</th>
+                                    <th>Total Spent</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Smith</td>
+                                    <td>john.smith@email.com</td>
+                                    <td>+1-555-0123</td>
+                                    <td>Suite 101</td>
+                                    <td>2025-08-16</td>
+                                    <td>2025-08-20</td>
+                                    <td><span class="status-badge status-confirmed">Current</span></td>
+                                    <td>$2,400</td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="viewGuest('john-smith')" title="View Profile">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-success" onclick="messageGuest('john-smith')" title="Message">
+                                            <i class="fas fa-envelope"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Johnson</td>
+                                    <td>sarah.j@email.com</td>
+                                    <td>+1-555-0234</td>
+                                    <td>Deluxe 205</td>
+                                    <td>2025-08-17</td>
+                                    <td>2025-08-19</td>
+                                    <td><span class="status-badge status-pending">Arriving</span></td>
+                                    <td>$1,600</td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="viewGuest('sarah-johnson')" title="View Profile">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-warning" onclick="prepareRoom('sarah-johnson')" title="Prepare Room">
+                                            <i class="fas fa-key"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Mike Davis (VIP)</td>
+                                    <td>mike.davis@email.com</td>
+                                    <td>+1-555-0345</td>
+                                    <td>Standard 305</td>
+                                    <td>2025-08-15</td>
+                                    <td>2025-08-18</td>
+                                    <td><span class="status-badge status-confirmed">Current</span></td>
+                                    <td>$5,200</td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="viewGuest('mike-davis')" title="View Profile">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-warning" onclick="vipService('mike-davis')" title="VIP Service">
+                                            <i class="fas fa-crown"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Emily Wilson</td>
+                                    <td>emily.w@email.com</td>
+                                    <td>+1-555-0456</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>2025-08-14</td>
+                                    <td><span class="status-badge status-cancelled">Checked Out</span></td>
+                                    <td>$890</td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="viewGuest('emily-wilson')" title="View Profile">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-secondary" onclick="rebookGuest('emily-wilson')" title="Rebook">
+                                            <i class="fas fa-redo"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Reports Section -->
+                <section id="reports" class="section">
+                    <h1 style="margin-bottom: 2rem; color: var(--primary-color);">
+                        <i class="fas fa-chart-bar"></i> Reports & Analytics
+                    </h1>
+
+                    <!-- Report Generation -->
+                    <div class="form-container">
+                        <h3 style="margin-bottom: 1rem;">Generate Reports</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Report Type</label>
+                                <select class="form-select" id="report-type">
+                                    <option value="">Select Report Type</option>
+                                    <option value="occupancy">Occupancy Report</option>
+                                    <option value="revenue">Revenue Report</option>
+                                    <option value="guest">Guest Report</option>
+                                    <option value="maintenance">Maintenance Report</option>
+                                    <option value="financial">Financial Summary</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Date From</label>
+                                <input type="date" class="form-input" id="report-date-from">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Date To</label>
+                                <input type="date" class="form-input" id="report-date-to">
+                            </div>
+                            <div class="form-group" style="display: flex; align-items: end;">
+                                <button class="btn btn-primary" onclick="generateCustomReport()">
+                                    <i class="fas fa-chart-line"></i> Generate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Reports -->
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Daily Revenue</div>
+                                <i class="fas fa-calendar-day card-icon"></i>
+                            </div>
+                            <div class="card-value">$12,450</div>
+                            <div class="card-description">Today's total revenue</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Weekly Occupancy</div>
+                                <i class="fas fa-calendar-week card-icon"></i>
+                            </div>
+                            <div class="card-value">82%</div>
+                            <div class="card-description">Average this week</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Guest Satisfaction</div>
+                                <i class="fas fa-smile card-icon"></i>
+                            </div>
+                            <div class="card-value">4.8/5</div>
+                            <div class="card-description">Average rating</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Booking Conversion</div>
+                                <i class="fas fa-chart-pie card-icon"></i>
+                            </div>
+                            <div class="card-value">76%</div>
+                            <div class="card-description">Inquiry to booking rate</div>
+                        </div>
+                    </div>
+
+                    <!-- Revenue Chart -->
+                    <div class="chart-container">
+                        <div class="chart-title">Monthly Revenue Comparison</div>
+                        <div class="chart-bar">
+                            <div class="chart-label">January</div>
+                            <div class="chart-progress">
+                                <div class="chart-fill" style="width: 65%"></div>
+                            </div>
+                            <div class="chart-value">$195,000</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-label">February</div>
+                            <div class="chart-progress">
+                                <div class="chart-fill" style="width: 72%"></div>
+                            </div>
+                            <div class="chart-value">$216,000</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-label">March</div>
+                            <div class="chart-progress">
+                                <div class="chart-fill" style="width: 68%"></div>
+                            </div>
+                            <div class="chart-value">$204,000</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-label">April</div>
+                            <div class="chart-progress">
+                                <div class="chart-fill" style="width: 85%"></div>
+                            </div>
+                            <div class="chart-value">$255,000</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="chart-label">May</div>
+                            <div class="chart-progress">
+                                <div class="chart-fill" style="width: 78%"></div>
+                            </div>
+                            <div class="chart-value">$234,000</div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Metrics -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3><i class="fas fa-trophy"></i> Performance Metrics</h3>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Current Month</th>
+                                    <th>Last Month</th>
+                                    <th>Change</th>
+                                    <th>Target</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Average Daily Rate (ADR)</td>
+                                    <td>$245</td>
+                                    <td>$238</td>
+                                    <td style="color: var(--success-color);">+$7</td>
+                                    <td>$250</td>
+                                    <td><span class="status-badge status-confirmed">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Revenue Per Available Room (RevPAR)</td>
+                                    <td>$191</td>
+                                    <td>$185</td>
+                                    <td style="color: var(--success-color);">+$6</td>
+                                    <td>$200</td>
+                                    <td><span class="status-badge status-pending">Below Target</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Occupancy Rate</td>
+                                    <td>78%</td>
+                                    <td>75%</td>
+                                    <td style="color: var(--success-color);">+3%</td>
+                                    <td>80%</td>
+                                    <td><span class="status-badge status-pending">Below Target</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Guest Satisfaction Score</td>
+                                    <td>4.8</td>
+                                    <td>4.7</td>
+                                    <td style="color: var(--success-color);">+0.1</td>
+                                    <td>4.5</td>
+                                    <td><span class="status-badge status-confirmed">Exceeded</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="section">
+                    <h1 style="margin-bottom: 2rem; color: var(--primary-color);">
+                        <i class="fas fa-cog"></i> System Settings
+                    </h1>
+
+                    <!-- Hotel Information -->
+                    <div class="form-container">
+                        <h3 style="margin-bottom: 1rem;">Hotel Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Hotel Name</label>
+                                <input type="text" class="form-input" value="Luxury Haven Hotel" id="hotel-name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-input" value="123 Luxury Avenue, City Center" id="hotel-address">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" class="form-input" value="+1-800-LUXURY" id="hotel-phone">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" value="info@luxuryhaven.com" id="hotel-email">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Rates -->
+                    <div class="form-container">
+                        <h3 style="margin-bottom: 1rem;">Room Rates</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Suite Rate</label>
+                                <input type="number" class="form-input" value="500" id="suite-rate">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Deluxe Rate</label>
+                                <input type="number" class="form-input" value="250" id="deluxe-rate">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Standard Rate</label>
+                                <input type="number" class="form-input" value="150" id="standard-rate">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Economy Rate</label>
+                                <input type="number" class="form-input" value="80" id="economy-rate">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Preferences -->
+                    <div class="form-container">
+                        <h3 style="margin-bottom: 1rem;">System Preferences</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Currency</label>
+                                <select class="form-select" id="currency">
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="INR">INR - Indian Rupee</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Time Zone</label>
+                                <select class="form-select" id="timezone">
+                                    <option value="EST">Eastern Standard Time</option>
+                                    <option value="PST">Pacific Standard Time</option>
+                                    <option value="GMT">Greenwich Mean Time</option>
+                                    <option value="IST">Indian Standard Time</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Check-in Time</label>
+                                <input type="time" class="form-input" value="15:00" id="checkin-time">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Check-out Time</label>
+                                <input type="time" class="form-input" value="11:00" id="checkout-time">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Management -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3><i class="fas fa-users-cog"></i> User Management</h3>
+                            <button class="btn btn-success" onclick="showModal('add-user-modal')">
+                                <i class="fas fa-user-plus"></i> Add User
+                            </button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Username</th>
+                                    <th>Role</th>
+                                    <th>Email</th>
+                                    <th>Last Login</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Admin User</td>
+                                    <td>admin</td>
+                                    <td>Administrator</td>
+                                    <td>admin@luxuryhaven.com</td>
+                                    <td>2025-08-16 17:30</td>
+                                    <td><span class="status-badge status-confirmed">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="editUser('admin')" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Manager Smith</td>
+                                    <td>manager</td>
+                                    <td>Manager</td>
+                                    <td>manager@luxuryhaven.com</td>
+                                    <td>2025-08-16 16:45</td>
+                                    <td><span class="status-badge status-confirmed">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="editUser('manager')" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger" onclick="deactivateUser('manager')" title="Deactivate">
+                                            <i class="fas fa-ban"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Reception Desk</td>
+                                    <td>reception</td>
+                                    <td>Receptionist</td>
+                                    <td>reception@luxuryhaven.com</td>
+                                    <td>2025-08-16 14:20</td>
+                                    <td><span class="status-badge status-confirmed">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="editUser('reception')" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger" onclick="deactivateUser('reception')" title="Deactivate">
+                                            <i class="fas fa-ban"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Save Settings -->
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <button class="btn btn-success" onclick="saveSettings()">
+                            <i class="fas fa-save"></i> Save All Settings
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetSettings()">
+                            <i class="fas fa-undo"></i> Reset to Default
+                        </button>
+                        <button class="btn btn-warning" onclick="exportSettings()">
+                            <i class="fas fa-download"></i> Export Configuration
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- New Booking Modal -->
+    <div id="new-booking-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">New Booking</h2>
+                <button class="modal-close" onclick="hideModal('new-booking-modal')">&times;</button>
+            </div>
+            <form id="new-booking-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Guest Name *</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Room Type *</label>
+                        <select class="form-select" required>
+                            <option value="">Select Room Type</option>
+                            <option value="suite">Suite - $500/night</option>
+                            <option value="deluxe">Deluxe - $250/night</option>
+                            <option value="standard">Standard - $150/night</option>
+                            <option value="economy">Economy - $80/night</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Check-in Date *</label>
+                        <input type="date" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Check-out Date *</label>
+                        <input type="date" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Adults</label>
+                        <select class="form-select">
+                            <option value="1">1 Adult</option>
+                            <option value="2">2 Adults</option>
+                            <option value="3">3 Adults</option>
+                            <option value="4">4+ Adults</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Children</label>
+                        <select class="form-select">
+                            <option value="0">0 Children</option>
+                            <option value="1">1 Child</option>
+                            <option value="2">2 Children</option>
+                            <option value="3">3+ Children</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Special Requests</label>
+                    <textarea class="form-textarea" placeholder="Any special requests or notes..."></textarea>
+                </div>
+                <div style="margin-top: 1.5rem; text-align: right;">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('new-booking-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i> Create Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Check-in Modal -->
+    <div id="check-in-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Guest Check-in</h2>
+                <button class="modal-close" onclick="hideModal('check-in-modal')">&times;</button>
+            </div>
+            <form id="check-in-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Booking ID or Guest Name *</label>
+                        <input type="text" class="form-input" placeholder="Search booking..." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Room Number *</label>
+                        <select class="form-select" required>
+                            <option value="">Select Available Room</option>
+                            <option value="101">Suite 101</option>
+                            <option value="102">Suite 102</option>
+                            <option value="205">Deluxe 205</option>
+                            <option value="305">Standard 305</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ID Verification</label>
+                        <select class="form-select">
+                            <option value="verified">ID Verified</option>
+                            <option value="pending">Verification Pending</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <select class="form-select">
+                            <option value="card">Credit Card</option>
+                            <option value="cash">Cash</option>
+                            <option value="prepaid">Prepaid</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Check-in Notes</label>
+                    <textarea class="form-textarea" placeholder="Any additional notes for check-in..."></textarea>
+                </div>
+                <div style="margin-top: 1.5rem; text-align: right;">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('check-in-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-key"></i> Complete Check-in
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Check-out Modal -->
+    <div id="check-out-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Guest Check-out</h2>
+                <button class="modal-close" onclick="hideModal('check-out-modal')">&times;</button>
+            </div>
+            <form id="check-out-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Room Number *</label>
+                        <select class="form-select" required>
+                            <option value="">Select Occupied Room</option>
+                            <option value="101">Suite 101 - John Smith</option>
+                            <option value="305">Standard 305 - Mike Davis</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Room Condition</label>
+                        <select class="form-select">
+                            <option value="good">Good Condition</option>
+                            <option value="cleaning">Needs Cleaning</option>
+                            <option value="maintenance">Needs Maintenance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Final Bill Amount</label>
+                        <input type="number" class="form-input" placeholder="0.00" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Payment Status</label>
+                        <select class="form-select">
+                            <option value="paid">Fully Paid</option>
+                            <option value="partial">Partial Payment</option>
+                            <option value="pending">Payment Pending</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Check-out Notes</label>
+                    <textarea class="form-textarea" placeholder="Any additional notes for check-out..."></textarea>
+                </div>
+                <div style="margin-top: 1.5rem; text-align: right;">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('check-out-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fas fa-door-open"></i> Complete Check-out
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentUser = null;
+        let currentSection = 'dashboard';
+        
+        // Sample Data
+        const sampleBookings = [
+            { id: 'BK001', guestName: 'John Smith', room: 'Suite 101', checkin: '2025-08-16', checkout: '2025-08-20', status: 'confirmed', amount: 1200 },
+            { id: 'BK002', guestName: 'Sarah Johnson', room: 'Deluxe 205', checkin: '2025-08-17', checkout: '2025-08-19', status: 'pending', amount: 800 },
+            { id: 'BK003', guestName: 'Mike Davis', room: 'Standard 305', checkin: '2025-08-15', checkout: '2025-08-18', status: 'confirmed', amount: 450 }
+        ];
+
+        // Authentication
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('user-role').value;
+
+            // Simple authentication (in real app, this would be server-side)
+            if (username && password && role) {
+                currentUser = { username, role };
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                
+                // Update user info in header
+                document.getElementById('user-name').textContent = username.charAt(0).toUpperCase() + username.slice(1);
+                document.getElementById('user-role-display').textContent = role.charAt(0).toUpperCase() + role.slice(1);
+                document.getElementById('user-avatar').textContent = username.charAt(0).toUpperCase();
+                
+                showNotification('Login successful!', 'success');
+                updateDashboardData();
+            } else {
+                showNotification('Please fill all fields', 'error');
+            }
+        });
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('main-app').style.display = 'none';
+            showNotification('Logged out successfully', 'success');
+        }
+
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const section = this.dataset.section;
+                showSection(section);
+            });
+        });
+
+        function showSection(sectionName) {
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${sectionName}"]`).classList.add('active');
+
+            // Update sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionName).classList.add('active');
+
+            currentSection = sectionName;
+        }
+
+        // Modal Functions
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function hideModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type} show`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Dashboard Functions
+        function updateDashboardData() {
+            // Simulate real-time data updates
+            const totalRooms = Math.floor(Math.random() * 50) + 120;
+            const currentBookings = Math.floor(Math.random() * 30) + 70;
+            const occupancyRate = Math.floor((currentBookings / totalRooms) * 100);
+            const monthlyRevenue = (Math.random() * 100000 + 200000).toLocaleString();
+
+            document.getElementById('total-rooms').textContent = totalRooms;
+            document.getElementById('current-bookings').textContent = currentBookings;
+            document.getElementById('occupancy-rate').textContent = occupancyRate + '%';
+            document.getElementById('monthly-revenue').textContent = '$' + monthlyRevenue;
+        }
+
+        // Booking Functions
+        function filterBookings() {
+            const dateFrom = document.getElementById('filter-date-from').value;
+            const dateTo = document.getElementById('filter-date-to').value;
+            const status = document.getElementById('filter-status').value;
+            const roomType = document.getElementById('filter-room-type').value;
+
+            showNotification('Filters applied successfully', 'success');
+            // In a real application, this would filter the table data
+        }
+
+        function clearFilters() {
+            document.getElementById('filter-date-from').value = '';
+            document.getElementById('filter-date-to').value = '';
+            document.getElementById('filter-status').value = '';
+            document.getElementById('filter-room-type').value = '';
+            showNotification('Filters cleared', 'success');
+        }
+
+        function exportBookings() {
+            showNotification('Bookings exported to CSV', 'success');
+            // In a real application, this would generate and download a CSV file
+        }
+
+        function editBooking(bookingId) {
+            showNotification(`Editing booking ${bookingId}`, 'info');
+            // In a real application, this would open an edit modal with booking details
+        }
+
+        function cancelBooking(bookingId) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                showNotification(`Booking ${bookingId} cancelled`, 'success');
+                // In a real application, this would update the booking status
+            }
+        }
+
+        function confirmBooking(bookingId) {
+            showNotification(`Booking ${bookingId} confirmed`, 'success');
+            // In a real application, this would update the booking status
+        }
+
+        // Room Management Functions
+        function manageRoom(roomId) {
+            showNotification(`Managing room ${roomId}`, 'info');
+        }
+
+        function viewRoom(roomId) {
+            showNotification(`Viewing details for room ${roomId}`, 'info');
+        }
+
+        function bookRoom(roomId) {
+            showModal('new-booking-modal');
+        }
+
+        function serviceRoom(roomId) {
+            showNotification(`Room ${roomId} scheduled for service`, 'success');
+        }
+
+        function checkOut(roomId) {
+            showModal('check-out-modal');
+        }
+
+        function completeMaintenance(roomId) {
+            showNotification(`Maintenance completed for room ${roomId}`, 'success');
+        }
+
+        // Guest Management Functions
+        function searchGuests() {
+            const searchTerm = document.getElementById('guest-search').value;
+            const phone = document.getElementById('guest-phone-search').value;
+            const status = document.getElementById('guest-status-filter').value;
+
+            showNotification('Guest search completed', 'success');
+        }
+
+        function viewGuest(guestId) {
+            showNotification(`Viewing guest profile: ${guestId}`, 'info');
+        }
+
+        function messageGuest(guestId) {
+            showNotification(`Opening message for guest: ${guestId}`, 'info');
+        }
+
+        // Report Functions
+        function generateCustomReport() {
+            const reportType = document.getElementById('report-type').value;
+            const dateFrom = document.getElementById('report-date-from').value;
+            const dateTo = document.getElementById('report-date-to').value;
+
+            if (reportType && dateFrom && dateTo) {
+                showNotification(`Generating ${reportType} report...`, 'info');
+                setTimeout(() => {
+                    showNotification('Report generated successfully!', 'success');
+                }, 2000);
+            } else {
+                showNotification('Please select all required fields', 'error');
+            }
+        }
+
+        function generateReport() {
+            showNotification('Generating daily report...', 'info');
+            setTimeout(() => {
+                showNotification('Daily report generated!', 'success');
+            }, 1500);
+        }
+
+        // Settings Functions
+        function saveSettings() {
+            showNotification('Settings saved successfully!', 'success');
+        }
+
+        function resetSettings() {
+            if (confirm('Are you sure you want to reset all settings to default?')) {
+                showNotification('Settings reset to default', 'success');
+            }
+        }
+
+        function exportSettings() {
+            showNotification('Configuration exported successfully', 'success');
+        }
+
+        // Form Submissions
+        document.getElementById('new-booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('New booking created successfully!', 'success');
+            hideModal('new-booking-modal');
+            this.reset();
+        });
+
+        document.getElementById('check-in-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Guest checked in successfully!', 'success');
+            hideModal('check-in-modal');
+            this.reset();
+        });
+
+        document.getElementById('check-out-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Guest checked out successfully!', 'success');
+            hideModal('check-out-modal');
+            this.reset();
+        });
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current dates
+            const today = new Date().toISOString().split('T')[0];
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+
+            // Set default dates in forms
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            dateInputs.forEach((input, index) => {
+                if (index % 2 === 0) {
+                    input.value = today;
+                } else {
+                    input.value = tomorrowStr;
+                }
+            });
+
+            // Animate chart bars
+            setTimeout(() => {
+                document.querySelectorAll('.chart-fill').forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+            }, 500);
+
+            console.log('Hotel Management System initialized successfully');
+        });
+
+        // Auto-refresh dashboard data every 30 seconds
+        setInterval(updateDashboardData, 30000);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.altKey) {
+                switch(e.key) {
+                    case 'd':
+                        e.preventDefault();
+                        showSection('dashboard');
+                        break;
+                    case 'b':
+                        e.preventDefault();
+                        showSection('bookings');
+                        break;
+                    case 'r':
+                        e.preventDefault();
+                        showSection('rooms');
+                        break;
+                    case 'g':
+                        e.preventDefault();
+                        showSection('guests');
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
